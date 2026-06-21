@@ -1,0 +1,9 @@
+{
+  "name": "@clvm/academy",
+  "version": "0.1.0",
+  "description": "CLVM Academy — gratis e-learning over contract- en leveranciersmanagement",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js"
+}
