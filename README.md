@@ -48,7 +48,6 @@ Alle teksten lopen via `react-i18next` onder de namespace `learnPage.*`. De voll
 |---|---|---|
 | GET | `/api/training/modules` | Theoriemodules + quizvragen ophalen |
 | POST | `/api/training/visit` | Bezoek loggen (analytics, optioneel) |
-| GET | `/api/training/progress?email=` | Opgeslagen voortgang herstellen |
 | POST | `/api/training/progress` | Voortgang opslaan |
 | POST | `/api/training/send-code` | Verificatiecode mailen (voortgang herstellen) |
 | POST | `/api/training/verify-code` | Verificatiecode controleren |

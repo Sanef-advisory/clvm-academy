@@ -268,11 +268,11 @@ export default function LearnPage() {
   const [activePart, setActivePart] = useState(null)
   const [mailState, setMailState] = useState('idle') // idle | sending | done | error
   const [saveModal, setSaveModal] = useState(false)
-  const [saveForm, setSaveForm] = useState({ name: '', email: '', privacyAccepted: false, marketingOptIn: true, saving: false, done: false, error: '' })
+  const [saveForm, setSaveForm] = useState({ name: '', email: '', privacyAccepted: false, marketingOptIn: false, saving: false, done: false, error: '' })
   const [restoreEmail, setRestoreEmail] = useState('')
   const [restoreState, setRestoreState] = useState(null)
   const [otpFlow, setOtpFlow] = useState(null) // { email, name, codeSent, code, verifying, error }
-  const [certData, setCertData] = useState({ firstName: '', lastName: '', birthDate: '', jobTitle: '', email: '', privacyAccepted: false, marketingOptIn: true })
+  const [certData, setCertData] = useState({ firstName: '', lastName: '', birthDate: '', jobTitle: '', email: '', privacyAccepted: false, marketingOptIn: false })
   const [certFormError, setCertFormError] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
