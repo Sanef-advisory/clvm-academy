@@ -79,11 +79,26 @@ function isCertDataComplete(certData) {
   )
 }
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 function printCertificate({ name, jobTitle, birthDate, certTitle, certSub, certText, certScore, certTotal, date }) {
   const pct = certTotal > 0 ? Math.round((certScore / certTotal) * 100) : 0
   const birthdateStr = birthDate
     ? new Date(birthDate).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })
     : ''
+  const safeCertTitle = escapeHtml(certTitle)
+  const safeName = escapeHtml(name)
+  const safeJobTitle = escapeHtml(jobTitle)
+  const safeCertSub = escapeHtml(certSub)
+  const safeCertText = escapeHtml(certText)
+  const safeDate = escapeHtml(date)
   const win = window.open('', '_blank')
   win.document.write(`<!DOCTYPE html><html lang="nl"><head>
     <meta charset="UTF-8"><title>Bewijs van Deelname</title>
@@ -166,15 +181,15 @@ function printCertificate({ name, jobTitle, birthDate, certTitle, certSub, certT
     <div class="cert">
       <div class="cert-inner-border"></div>
       <div class="cert-logo">CLVM Academie</div>
-      <div class="cert-title">${certTitle}</div>
-      <div class="cert-sub">${certSub}</div>
+      <div class="cert-title">${safeCertTitle}</div>
+      <div class="cert-sub">${safeCertSub}</div>
       <div class="cert-issued">Uitgereikt aan</div>
-      <div class="cert-name">${name}</div>
-      ${jobTitle ? `<div class="cert-jobtitle">${jobTitle}</div>` : ''}
-      ${birthdateStr ? `<div class="cert-birthdate">Geboortedatum: ${birthdateStr}</div>` : '<div style="height:28px"></div>'}
-      <div class="cert-body">${certText}</div>
+      <div class="cert-name">${safeName}</div>
+      ${jobTitle ? `<div class="cert-jobtitle">${safeJobTitle}</div>` : ''}
+      ${birthdateStr ? `<div class="cert-birthdate">Geboortedatum: ${escapeHtml(birthdateStr)}</div>` : '<div style="height:28px"></div>'}
+      <div class="cert-body">${safeCertText}</div>
       <div class="cert-score">${certScore}/${certTotal} &mdash; ${pct}%</div>
-      <div class="cert-date">${date}</div>
+      <div class="cert-date">${safeDate}</div>
     </div>
   </body></html>`)
   win.document.close()
@@ -762,8 +777,13 @@ export default function LearnPage() {
           </div>
 
           {/* Opbouw */}
-          <div className="mb-8 bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8">
-            <h2 className="font-black text-gray-900 text-lg mb-3">Hoe zit de training in elkaar?</h2>
+          <div className="mb-8 bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8 relative">
+            <div className="absolute top-0 right-0 w-28 h-28 sm:w-32 sm:h-32 overflow-hidden rounded-tr-2xl pointer-events-none">
+              <span className="absolute top-[28px] sm:top-[32px] -right-[42px] sm:-right-[46px] w-[170px] sm:w-[190px] rotate-45 bg-[var(--c-brand)] text-white text-[8px] sm:text-[9px] font-bold tracking-wider uppercase text-center py-1 shadow-sm select-none">
+                {t('learnPage.propactRibbon')}
+              </span>
+            </div>
+            <h2 className="font-black text-gray-900 text-lg mb-3 pr-16 sm:pr-20">Hoe zit de training in elkaar?</h2>
             <p className="text-sm text-gray-600 leading-relaxed mb-6">
               De training bestaat uit twee onderdelen die bewust in volgorde zijn gezet: <strong>eerst de theoretische basis, dan de praktijk in de applicatie</strong>. Wie de theorie begrijpt, herkent direct waarom CLVM zo is ingericht — en omgekeerd: wie weet welke onderwerpen de app behandelt, weet ook hoe contracten in de praktijk professioneel gemanaged worden.
             </p>
@@ -1965,26 +1985,25 @@ function Shell({ children }) {
       {/* iOS-style navigation bar */}
       <nav className="bg-white/95 backdrop-blur-xl border-b border-gray-200/80 sticky top-0 z-50"
         style={{ paddingTop: 'env(safe-area-inset-top)' }}>
-        <div className="relative flex items-center justify-center px-2" style={{ height: '44px' }}>
+        <div className="grid grid-cols-[auto_1fr_auto] items-center px-2 gap-1" style={{ height: '44px' }}>
           {/* Back button — left */}
           <a href="/"
-            className="absolute left-1 flex items-center gap-0.5 px-2 h-full text-[var(--c-brand)] active:opacity-50 transition-opacity">
+            className="justify-self-start flex items-center gap-0.5 px-2 h-full text-[var(--c-brand)] active:opacity-50 transition-opacity">
             <svg viewBox="0 0 10 17" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-[10px] h-[17px] shrink-0">
               <polyline points="9,1 1,8.5 9,16" />
             </svg>
-            <span className="text-[17px] leading-none ml-0.5 hidden sm:inline">App</span>
-            <span className="text-[17px] leading-none ml-0.5 sm:hidden">App</span>
+            <span className="text-[17px] leading-none ml-0.5">App</span>
           </a>
 
           {/* Centered title */}
-          <a href="/training?start=1" className="flex items-center gap-1.5 active:opacity-50 transition-opacity">
-            <span className="text-[15px] font-semibold text-gray-900 tracking-[-0.01em]" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif' }}>
+          <a href="/training?start=1" className="min-w-0 flex items-center justify-center gap-1.5 active:opacity-50 transition-opacity">
+            <span className="text-[15px] font-semibold text-gray-900 tracking-[-0.01em] truncate" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif' }}>
               🎓 CLVM Academie
             </span>
           </a>
 
           {/* Right — leeg, voor symmetrie */}
-          <div className="absolute right-1 w-16" />
+          <div className="justify-self-end w-16" />
         </div>
       </nav>
       <main>{children}</main>
